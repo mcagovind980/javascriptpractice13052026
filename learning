@@ -1,0 +1,2238 @@
+`map()` directly string return nahi karta.
+Ye **array return** karta hai.
+
+Example:
+
+```js id="8m1xtu"
+let arr = [1, 2, 3];
+
+let result = arr.map(x => x * 2);
+
+console.log(result); // [2, 4, 6]
+console.log(typeof result); // object
+```
+
+Agar `map()` ke andar string return karo tab bhi final output array hi hota hai:
+
+```js id="m4vc6f"
+let arr = [1, 2, 3];
+
+let result = arr.map(x => "Num " + x);
+
+console.log(result);
+// ["Num 1", "Num 2", "Num 3"]
+```
+
+Yani:
+
+* `map()` → Array return karta hai
+* `join()` → String return karta hai
+
+Example:
+
+```js id="xifp67"
+let arr = [1, 2, 3];
+
+arr.map(x => x * 2).join("-");
+// "2-4-6"
+```
+
+
+
+
+
+
+
+
+
+
+
+# JavaScript Important Methods & Their Return Types
+
+## 1. String Methods
+
+```js id="8ub6x3"
+let str = "Hello World";
+```
+
+| Method          | Return Type | Example             |
+| --------------- | ----------- | ------------------- |
+| `toUpperCase()` | String      | `"HELLO WORLD"`     |
+| `toLowerCase()` | String      | `"hello world"`     |
+| `slice()`       | String      | `"Hello"`           |
+| `substring()`   | String      | `"Hello"`           |
+| `replace()`     | String      | `"Hi World"`        |
+| `trim()`        | String      | `"Hello World"`     |
+| `concat()`      | String      | `"Hello JS"`        |
+| `repeat()`      | String      | `"HelloHello"`      |
+| `charAt()`      | String      | `"H"`               |
+| `includes()`    | Boolean     | `true`              |
+| `startsWith()`  | Boolean     | `true`              |
+| `endsWith()`    | Boolean     | `true`              |
+| `indexOf()`     | Number      | `6`                 |
+| `lastIndexOf()` | Number      | `7`                 |
+| `split()`       | Array       | `["Hello","World"]` |
+
+Example:
+
+```js id="hcf5kr"
+str.toUpperCase(); // String
+str.includes("Hello"); // Boolean
+str.indexOf("World"); // Number
+str.split(" "); // Array
+```
+
+---
+
+# 2. Array Methods
+
+```js id="9owq70"
+let arr = [1,2,3,4];
+```
+
+| Method        | Return Type  | Example       |
+| ------------- | ------------ | ------------- |
+| `map()`       | Array        | `[2,4,6,8]`   |
+| `filter()`    | Array        | `[2,4]`       |
+| `slice()`     | Array        | `[1,2]`       |
+| `concat()`    | Array        | `[1,2,3,4,5]` |
+| `flat()`      | Array        | `[1,2,3]`     |
+| `reverse()`   | Array        | `[4,3,2,1]`   |
+| `sort()`      | Array        | `[1,2,3,4]`   |
+| `push()`      | Number       | `5`           |
+| `unshift()`   | Number       | `5`           |
+| `pop()`       | Element      | `4`           |
+| `shift()`     | Element      | `1`           |
+| `find()`      | Element      | `2`           |
+| `findIndex()` | Number       | `1`           |
+| `includes()`  | Boolean      | `true`        |
+| `some()`      | Boolean      | `true`        |
+| `every()`     | Boolean      | `false`       |
+| `join()`      | String       | `"1-2-3-4"`   |
+| `toString()`  | String       | `"1,2,3,4"`   |
+| `forEach()`   | Undefined    | `undefined`   |
+| `reduce()`    | Single Value | `10`          |
+
+Example:
+
+```js id="0qkrw8"
+arr.map(x => x*2); // Array
+arr.join("-"); // String
+arr.includes(2); // Boolean
+arr.push(5); // Number
+```
+
+---
+
+# 3. Number Methods
+
+```js id="5gsy1x"
+let num = 12.345;
+```
+
+| Method         | Return Type | Example    |
+| -------------- | ----------- | ---------- |
+| `toFixed()`    | String      | `"12.35"`  |
+| `toString()`   | String      | `"12.345"` |
+| `parseInt()`   | Number      | `12`       |
+| `parseFloat()` | Number      | `12.34`    |
+| `Number()`     | Number      | `123`      |
+| `isInteger()`  | Boolean     | `false`    |
+
+---
+
+# 4. Object Methods
+
+```js id="cxv0k4"
+let obj = {name:"Ali", age:20};
+```
+
+| Method             | Return Type |
+| ------------------ | ----------- |
+| `Object.keys()`    | Array       |
+| `Object.values()`  | Array       |
+| `Object.entries()` | Array       |
+| `JSON.stringify()` | String      |
+| `JSON.parse()`     | Object      |
+
+Example:
+
+```js id="qekbj8"
+Object.keys(obj); // ["name","age"]
+JSON.stringify(obj); // String
+```
+
+---
+
+# 5. Math Methods
+
+| Method          | Return Type |
+| --------------- | ----------- |
+| `Math.random()` | Number      |
+| `Math.floor()`  | Number      |
+| `Math.ceil()`   | Number      |
+| `Math.round()`  | Number      |
+| `Math.max()`    | Number      |
+| `Math.min()`    | Number      |
+
+---
+
+# 6. Boolean Returning Methods
+
+```js id="2iwxfr"
+arr.includes(2); // true
+str.includes("Hello"); // true
+arr.some(x => x > 2); // true
+```
+
+---
+
+# 7. Undefined Returning Methods
+
+| Method          |
+| --------------- |
+| `forEach()`     |
+| `console.log()` |
+
+Example:
+
+```js id="l4kq7f"
+let result = arr.forEach(x => console.log(x));
+
+console.log(result); // undefined
+```
+
+---
+
+# Quick Memory Trick
+
+| Return Type | Common Methods                            |
+| ----------- | ----------------------------------------- |
+| String      | `join`, `slice`, `replace`, `toUpperCase` |
+| Array       | `map`, `filter`, `split`                  |
+| Number      | `indexOf`, `push`, `findIndex`            |
+| Boolean     | `includes`, `some`, `every`               |
+| Undefined   | `forEach`                                 |
+| Object      | `JSON.parse`                              |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# JavaScript Important Methods Differences
+
+---
+
+# 1. `map()` vs `forEach()`
+
+| Feature               | `map()`        | `forEach()` |
+| --------------------- | -------------- | ----------- |
+| Return                | New Array      | `undefined` |
+| Original array change | No             | No          |
+| Use                   | Transform data | Loop only   |
+
+Example:
+
+```js id="v1jlwm"
+let arr = [1,2,3];
+
+let a = arr.map(x => x * 2);
+console.log(a); // [2,4,6]
+
+let b = arr.forEach(x => x * 2);
+console.log(b); // undefined
+```
+
+---
+
+# 2. `filter()` vs `find()`
+
+| Feature | `filter()`   | `find()`       |
+| ------- | ------------ | -------------- |
+| Return  | Array        | Single element |
+| Matches | All matching | First matching |
+
+```js id="j74p2k"
+let arr = [1,2,3,4];
+
+arr.filter(x => x > 2);
+// [3,4]
+
+arr.find(x => x > 2);
+// 3
+```
+
+---
+
+# 3. `find()` vs `findIndex()`
+
+| Feature   | `find()`    | `findIndex()` |
+| --------- | ----------- | ------------- |
+| Return    | Element     | Index         |
+| Not found | `undefined` | `-1`          |
+
+```js id="4umx7t"
+let arr = [10,20,30];
+
+arr.find(x => x === 20);
+// 20
+
+arr.findIndex(x => x === 20);
+// 1
+```
+
+---
+
+# 4. `slice()` vs `splice()`
+
+| Feature               | `slice()` | `splice()`       |
+| --------------------- | --------- | ---------------- |
+| Original array change | No        | Yes              |
+| Return                | New array | Removed elements |
+| Use                   | Copy part | Add/remove       |
+
+```js id="ytk3xa"
+let arr = [1,2,3,4];
+
+arr.slice(1,3);
+// [2,3]
+```
+
+```js id="y8v94q"
+let arr = [1,2,3,4];
+
+arr.splice(1,2);
+// [2,3]
+
+console.log(arr);
+// [1,4]
+```
+
+---
+
+# 5. `substring()` vs `slice()`
+
+| Feature        | `substring()` | `slice()` |
+| -------------- | ------------- | --------- |
+| Negative index | No            | Yes       |
+| Swap indexes   | Yes           | No        |
+
+```js id="7q4p8u"
+let str = "Hello";
+
+str.slice(-2);
+// "lo"
+
+str.substring(-2);
+// "Hello"
+```
+
+---
+
+# 6. `includes()` vs `indexOf()`
+
+| Feature   | `includes()` | `indexOf()` |
+| --------- | ------------ | ----------- |
+| Return    | Boolean      | Index       |
+| Not found | `false`      | `-1`        |
+
+```js id="fcyi5f"
+let arr = [1,2,3];
+
+arr.includes(2);
+// true
+
+arr.indexOf(2);
+// 1
+```
+
+---
+
+# 7. `push()` vs `unshift()`
+
+| Feature      | `push()`   | `unshift()` |
+| ------------ | ---------- | ----------- |
+| Add position | End        | Start       |
+| Return       | New length | New length  |
+
+```js id="u6jxhz"
+let arr = [2,3];
+
+arr.push(4);
+// [2,3,4]
+
+arr.unshift(1);
+// [1,2,3,4]
+```
+
+---
+
+# 8. `pop()` vs `shift()`
+
+| Feature     | `pop()`      | `shift()`    |
+| ----------- | ------------ | ------------ |
+| Remove from | End          | Start        |
+| Return      | Removed item | Removed item |
+
+```js id="h3wk2t"
+let arr = [1,2,3];
+
+arr.pop();
+// 3
+
+arr.shift();
+// 1
+```
+
+---
+
+# 9. `some()` vs `every()`
+
+| Feature   | `some()`     | `every()` |
+| --------- | ------------ | --------- |
+| Condition | Any one true | All true  |
+| Return    | Boolean      | Boolean   |
+
+```js id="8zoh4m"
+let arr = [1,2,3];
+
+arr.some(x => x > 2);
+// true
+
+arr.every(x => x > 2);
+// false
+```
+
+---
+
+# 10. `join()` vs `toString()`
+
+| Feature          | `join()` | `toString()` |
+| ---------------- | -------- | ------------ |
+| Separator custom | Yes      | No           |
+| Return           | String   | String       |
+
+```js id="3g5m4z"
+let arr = [1,2,3];
+
+arr.join("-");
+// "1-2-3"
+
+arr.toString();
+// "1,2,3"
+```
+
+---
+
+# 11. `==` vs `===`
+
+| Feature    | `==` | `===` |
+| ---------- | ---- | ----- |
+| Type check | No   | Yes   |
+| Strict     | No   | Yes   |
+
+```js id="2n0prh"
+5 == "5"; 
+// true
+
+5 === "5";
+// false
+```
+
+---
+
+# 12. `null` vs `undefined`
+
+| Feature | `null`      | `undefined`        |
+| ------- | ----------- | ------------------ |
+| Meaning | Empty value | Value not assigned |
+| Type    | object      | undefined          |
+
+```js id="x0d0xe"
+let a = null;
+let b;
+
+console.log(a); // null
+console.log(b); // undefined
+```
+
+---
+
+# 13. `let` vs `var` vs `const`
+
+| Feature   | `var`    | `let` | `const` |
+| --------- | -------- | ----- | ------- |
+| Reassign  | Yes      | Yes   | No      |
+| Redeclare | Yes      | No    | No      |
+| Scope     | Function | Block | Block   |
+
+---
+
+# 14. `call()` vs `apply()` vs `bind()`
+
+| Feature            | `call()`        | `apply()`       | `bind()`     |
+| ------------------ | --------------- | --------------- | ------------ |
+| Invoke immediately | Yes             | Yes             | No           |
+| Arguments          | Comma           | Array           | Comma        |
+| Return             | Function result | Function result | New function |
+
+```js id="q6e8fh"
+function greet(city) {
+  console.log(this.name, city);
+}
+
+let user = {name:"Ali"};
+
+greet.call(user, "Delhi");
+greet.apply(user, ["Delhi"]);
+
+let fn = greet.bind(user);
+fn("Delhi");
+```
+
+---
+
+# 15. `setTimeout()` vs `setInterval()`
+
+| Feature | `setTimeout()` | `setInterval()` |
+| ------- | -------------- | --------------- |
+| Run     | One time       | Repeatedly      |
+
+```js id="3ahj7q"
+setTimeout(() => {
+  console.log("Once");
+}, 1000);
+
+setInterval(() => {
+  console.log("Again & Again");
+}, 1000);
+```
+
+
+# JavaScript Confusing Terms — Simple Explanation
+
+---
+
+# 1. Function
+
+Ek reusable block of code.
+
+```js id="s5z0mf"
+function greet() {
+  console.log("Hello");
+}
+
+greet();
+```
+
+---
+
+# 2. Function Inside Function (Nested Function)
+
+Ek function ke andar dusra function.
+
+```js id="0v9l8d"
+function outer() {
+
+  function inner() {
+    console.log("Inner Function");
+  }
+
+  inner();
+}
+
+outer();
+```
+
+---
+
+# 3. Callback Function
+
+Function ko argument me pass karna.
+
+```js id="j9ct8l"
+function greet(name) {
+  console.log("Hello " + name);
+}
+
+function processUser(callback) {
+  callback("Ali");
+}
+
+processUser(greet);
+```
+
+### Yaha:
+
+* `greet` → callback function
+* `processUser` → callback use kar raha hai
+
+---
+
+# 4. Higher Order Function (HOF)
+
+Jo:
+
+* function ko argument me le
+* ya function return kare
+
+```js id="h0jqwe"
+function test(callback) {
+  callback();
+}
+
+test(function () {
+  console.log("HOF Example");
+});
+```
+
+`test()` = Higher Order Function
+
+---
+
+# 5. Anonymous Function
+
+Jiska naam nahi hota.
+
+```js id="w9e56u"
+function () {
+  console.log("Hello");
+}
+```
+
+Mostly callback me use hota hai.
+
+```js id="b1x2z8"
+setTimeout(function () {
+  console.log("Run");
+}, 1000);
+```
+
+---
+
+# 6. Arrow Function
+
+Short function syntax.
+
+```js id="xphm1p"
+const add = (a, b) => a + b;
+
+console.log(add(2,3));
+```
+
+---
+
+# 7. IIFE (Immediately Invoked Function Expression)
+
+Function jo turant run ho jaye.
+
+```js id="7myrq1"
+(function () {
+  console.log("IIFE");
+})();
+```
+
+---
+
+# 8. Closure
+
+Inner function outer function ka variable access kare.
+
+```js id="ih2ymq"
+function outer() {
+  let count = 0;
+
+  function inner() {
+    count++;
+    console.log(count);
+  }
+
+  return inner;
+}
+
+let fn = outer();
+
+fn(); // 1
+fn(); // 2
+```
+
+`inner()` ko `count` yaad rehta hai.
+
+---
+
+# 9. Recursive Function
+
+Function khud ko call kare.
+
+```js id="8dj8rr"
+function test(n) {
+
+  if(n === 0) return;
+
+  console.log(n);
+
+  test(n - 1);
+}
+
+test(5);
+```
+
+---
+
+# 10. Pure Function
+
+Same input → same output.
+
+```js id="70z3x3"
+function add(a,b) {
+  return a + b;
+}
+```
+
+---
+
+# 11. Impure Function
+
+External value change kare.
+
+```js id="v3d6i2"
+let total = 0;
+
+function add(num) {
+  total += num;
+}
+```
+
+---
+
+# 12. Synchronous Function
+
+Line by line execute.
+
+```js id="dhxvvx"
+console.log(1);
+console.log(2);
+console.log(3);
+```
+
+---
+
+# 13. Asynchronous Function
+
+Wait kiye bina next code chal jata hai.
+
+```js id="krx5yb"
+console.log(1);
+
+setTimeout(() => {
+  console.log(2);
+}, 1000);
+
+console.log(3);
+```
+
+Output:
+
+```txt id="b3i11l"
+1
+3
+2
+```
+
+---
+
+# 14. Promise
+
+Future value handle karta hai.
+
+```js id="qkmb35"
+let promise = new Promise((resolve, reject) => {
+  resolve("Success");
+});
+
+promise.then(data => {
+  console.log(data);
+});
+```
+
+---
+
+# 15. Async / Await
+
+Promise ko easy syntax me handle karna.
+
+```js id="w27azj"
+async function test() {
+  return "Hello";
+}
+
+test().then(console.log);
+```
+
+With `await`:
+
+```js id="2d5p6g"
+async function getData() {
+
+  let result = await Promise.resolve("Data");
+
+  console.log(result);
+}
+
+getData();
+```
+
+---
+
+# 16. Event Listener Callback
+
+Event hone par function chale.
+
+```js id="wvv8tx"
+button.addEventListener("click", function () {
+  console.log("Clicked");
+});
+```
+
+---
+
+# 17. setTimeout Callback
+
+```js id="6j6c6l"
+setTimeout(() => {
+  console.log("After 2 sec");
+}, 2000);
+```
+
+---
+
+# 18. forEach Callback
+
+```js id="8tewzo"
+[1,2,3].forEach(function(item) {
+  console.log(item);
+});
+```
+
+---
+
+# 19. map Callback
+
+```js id="7syk1m"
+let result = [1,2,3].map(function(item) {
+  return item * 2;
+});
+
+console.log(result);
+```
+
+---
+
+# 20. filter Callback
+
+```js id="e99kzw"
+let result = [1,2,3,4].filter(function(item) {
+  return item > 2;
+});
+
+console.log(result);
+```
+
+---
+
+# Quick Difference Table
+
+| Term            | Meaning                                 |
+| --------------- | --------------------------------------- |
+| Function        | Normal reusable code                    |
+| Nested Function | Function inside function                |
+| Callback        | Function passed as argument             |
+| HOF             | Function taking/returning function      |
+| Closure         | Inner function remembers outer variable |
+| Recursive       | Function calling itself                 |
+| Anonymous       | Function without name                   |
+| Arrow           | Short function syntax                   |
+| Async           | Non-blocking code                       |
+| Promise         | Future result handler                   |
+
+
+
+
+
+
+
+
+
+
+# JavaScript Important Functions/Methods + Arguments List
+
+---
+
+# 1. `map()`
+
+Array ke har item ko transform karta hai.
+
+Syntax:
+
+```js id="h5llrq"
+array.map((value, index, array) => {})
+```
+
+Arguments:
+
+| Argument | Meaning        |
+| -------- | -------------- |
+| `value`  | Current item   |
+| `index`  | Current index  |
+| `array`  | Original array |
+
+Example:
+
+```js id="n3mt6h"
+[1,2,3].map((value, index) => {
+  return value * 2;
+});
+```
+
+---
+
+# 2. `filter()`
+
+Condition true wale items return karta hai.
+
+```js id="9y5n95"
+array.filter((value, index, array) => {})
+```
+
+Example:
+
+```js id="gm9ejf"
+[1,2,3,4].filter(value => value > 2);
+```
+
+---
+
+# 3. `forEach()`
+
+Loop chalata hai.
+
+```js id="wx17w4"
+array.forEach((value, index, array) => {})
+```
+
+Example:
+
+```js id="t4cokf"
+[1,2,3].forEach(item => {
+  console.log(item);
+});
+```
+
+---
+
+# 4. `reduce()`
+
+Single value banata hai.
+
+```js id="81ywhk"
+array.reduce((accumulator, currentValue, index, array) => {}, initialValue)
+```
+
+Arguments:
+
+| Argument       | Meaning         |
+| -------------- | --------------- |
+| `accumulator`  | Previous result |
+| `currentValue` | Current item    |
+| `index`        | Current index   |
+| `array`        | Original array  |
+| `initialValue` | Starting value  |
+
+Example:
+
+```js id="2klq9d"
+[1,2,3].reduce((acc, curr) => {
+  return acc + curr;
+}, 0);
+```
+
+---
+
+# 5. `find()`
+
+First matching item return karta hai.
+
+```js id="1km3t8"
+array.find((value, index, array) => {})
+```
+
+---
+
+# 6. `findIndex()`
+
+First matching item ka index return karta hai.
+
+```js id="x36h8x"
+array.findIndex((value, index, array) => {})
+```
+
+---
+
+# 7. `some()`
+
+Check karta hai koi ek item true hai ya nahi.
+
+```js id="q0nl7v"
+array.some((value, index, array) => {})
+```
+
+---
+
+# 8. `every()`
+
+Check karta hai sab true hain ya nahi.
+
+```js id="y6h7zy"
+array.every((value, index, array) => {})
+```
+
+---
+
+# 9. `sort()`
+
+Sorting karta hai.
+
+```js id="j4sq9p"
+array.sort((a, b) => {})
+```
+
+Arguments:
+
+| Argument | Meaning      |
+| -------- | ------------ |
+| `a`      | First value  |
+| `b`      | Second value |
+
+Example:
+
+```js id="cw06we"
+[3,1,2].sort((a,b) => a-b);
+```
+
+---
+
+# 10. `setTimeout()`
+
+Delay ke baad function chalata hai.
+
+```js id="wy1em4"
+setTimeout(callback, delay)
+```
+
+Arguments:
+
+| Argument   | Meaning      |
+| ---------- | ------------ |
+| `callback` | Function     |
+| `delay`    | Milliseconds |
+
+Example:
+
+```js id="v9jlwm"
+setTimeout(() => {
+  console.log("Hello");
+}, 2000);
+```
+
+---
+
+# 11. `setInterval()`
+
+Bar bar function chalata hai.
+
+```js id="r4g78v"
+setInterval(callback, delay)
+```
+
+---
+
+# 12. `addEventListener()`
+
+Event handle karta hai.
+
+```js id="r5z9yl"
+element.addEventListener(event, callback)
+```
+
+Arguments:
+
+| Argument   | Meaning    |
+| ---------- | ---------- |
+| `event`    | Event name |
+| `callback` | Function   |
+
+Example:
+
+```js id="7v9r4q"
+button.addEventListener("click", () => {
+  console.log("Clicked");
+});
+```
+
+---
+
+# 13. `substring()`
+
+String ka part nikalta hai.
+
+```js id="yzv3ot"
+string.substring(start, end)
+```
+
+---
+
+# 14. `slice()`
+
+String/array ka part copy karta hai.
+
+```js id="4z3cgm"
+string.slice(start, end)
+array.slice(start, end)
+```
+
+---
+
+# 15. `splice()`
+
+Array me add/remove karta hai.
+
+```js id="0af7g7"
+array.splice(start, deleteCount, item1, item2)
+```
+
+Arguments:
+
+| Argument      | Meaning      |
+| ------------- | ------------ |
+| `start`       | Start index  |
+| `deleteCount` | Kitne delete |
+| `item1`       | Add item     |
+| `item2`       | Add item     |
+
+Example:
+
+```js id="lv5n4z"
+let arr = [1,2,3];
+
+arr.splice(1,1,"A");
+```
+
+---
+
+# 16. `push()`
+
+End me add karta hai.
+
+```js id="s17kru"
+array.push(item1, item2)
+```
+
+---
+
+# 17. `unshift()`
+
+Start me add karta hai.
+
+```js id="zchp0r"
+array.unshift(item1, item2)
+```
+
+---
+
+# 18. `concat()`
+
+Arrays/string combine karta hai.
+
+```js id="cuh7x8"
+array.concat(array2)
+string.concat(string2)
+```
+
+---
+
+# 19. `join()`
+
+Array → string.
+
+```js id="0blxpd"
+array.join(separator)
+```
+
+Example:
+
+```js id="6tmdb7"
+["a","b"].join("-");
+```
+
+---
+
+# 20. `split()`
+
+String → array.
+
+```js id="9rz2mx"
+string.split(separator, limit)
+```
+
+---
+
+# 21. `replace()`
+
+Text replace karta hai.
+
+```js id="upv4k6"
+string.replace(oldValue, newValue)
+```
+
+---
+
+# 22. `includes()`
+
+Check karta hai value present hai ya nahi.
+
+```js id="yo3o6v"
+array.includes(value, start)
+string.includes(value, start)
+```
+
+---
+
+# 23. `indexOf()`
+
+Index return karta hai.
+
+```js id="gixb7h"
+array.indexOf(value, start)
+```
+
+---
+
+# 24. `charAt()`
+
+Character return karta hai.
+
+```js id="4vtx4y"
+string.charAt(index)
+```
+
+---
+
+# 25. `Promise`
+
+```js id="x7t6bz"
+new Promise((resolve, reject) => {})
+```
+
+Arguments:
+
+| Argument  | Meaning |
+| --------- | ------- |
+| `resolve` | Success |
+| `reject`  | Fail    |
+
+---
+
+# 26. `fetch()`
+
+API call karta hai.
+
+```js id="wv6kg2"
+fetch(url, options)
+```
+
+---
+
+# 27. `JSON.stringify()`
+
+Object → JSON string.
+
+```js id="c7ykqj"
+JSON.stringify(value)
+```
+
+---
+
+# 28. `JSON.parse()`
+
+JSON string → object.
+
+```js id="i5jgj8"
+JSON.parse(text)
+```
+
+---
+
+# 29. `Object.keys()`
+
+Object keys return.
+
+```js id="jijjwy"
+Object.keys(object)
+```
+
+---
+
+# 30. `Object.values()`
+
+Object values return.
+
+```js id="1dfi3n"
+Object.values(object)
+```
+
+---
+
+# 31. `Object.entries()`
+
+Key-value pairs return.
+
+```js id="zq7s7e"
+Object.entries(object)
+```
+
+---
+
+# 32. `call()`
+
+```js id="5gf1r2"
+function.call(thisArg, arg1, arg2)
+```
+
+---
+
+# 33. `apply()`
+
+```js id="d47jcf"
+function.apply(thisArg, [args])
+```
+
+---
+
+# 34. `bind()`
+
+```js id="4xazdi"
+function.bind(thisArg)
+```
+
+---
+
+# 35. `Math.max()`
+
+```js id="az5iqd"
+Math.max(num1, num2)
+```
+
+---
+
+# 36. `Math.min()`
+
+```js id="g3qjlwm"
+Math.min(num1, num2)
+```
+
+---
+
+# 37. `parseInt()`
+
+```js id="a5r8c6"
+parseInt(value)
+```
+
+---
+
+# 38. `parseFloat()`
+
+```js id="hptln7"
+parseFloat(value)
+```
+
+---
+
+# 39. `Number()`
+
+```js id="6q9k0s"
+Number(value)
+```
+
+---
+
+# 40. `isNaN()`
+
+```js id="7bl6m1"
+isNaN(value)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+# JavaScript Functions/Methods — Meaning + Arguments + Example
+
+---
+
+# 1. `map()`
+
+### Meaning
+
+Har item ko modify/transform karta hai.
+
+### Arguments
+
+```js id="vs85l4"
+(value, index, array)
+```
+
+### Example
+
+```js id="jvoweb"
+let arr = [1,2,3];
+
+let result = arr.map((value, index) => {
+  return value * 2;
+});
+
+console.log(result);
+```
+
+### Output
+
+```js id="pqjotz"
+[2,4,6]
+```
+
+### Meaning Inside
+
+* `value` → current item
+* `index` → current position
+* Returns new array
+
+---
+
+# 2. `filter()`
+
+### Meaning
+
+Condition true wale items rakhta hai.
+
+```js id="12q0gv"
+let arr = [1,2,3,4];
+
+let result = arr.filter((value) => {
+  return value > 2;
+});
+
+console.log(result);
+```
+
+### Output
+
+```js id="uzsbv4"
+[3,4]
+```
+
+---
+
+# 3. `forEach()`
+
+### Meaning
+
+Sirf loop chalata hai.
+
+```js id="7g4x4d"
+[1,2,3].forEach((value, index) => {
+  console.log(value, index);
+});
+```
+
+### Output
+
+```js id="nux8rr"
+1 0
+2 1
+3 2
+```
+
+---
+
+# 4. `reduce()`
+
+### Meaning
+
+Sab values ko combine karke single value banata hai.
+
+```js id="5m0d24"
+let arr = [1,2,3];
+
+let total = arr.reduce((accumulator, currentValue) => {
+  return accumulator + currentValue;
+}, 0);
+
+console.log(total);
+```
+
+### Output
+
+```js id="9y8u0k"
+6
+```
+
+### Meaning Inside
+
+* `accumulator` → previous result
+* `currentValue` → current item
+* `0` → starting value
+
+---
+
+# 5. `find()`
+
+### Meaning
+
+First matching item return karta hai.
+
+```js id="px1pv6"
+let arr = [10,20,30];
+
+let result = arr.find((value) => {
+  return value > 15;
+});
+
+console.log(result);
+```
+
+### Output
+
+```js id="6kkr7f"
+20
+```
+
+---
+
+# 6. `findIndex()`
+
+### Meaning
+
+Matching item ka index return karta hai.
+
+```js id="n9b34w"
+let arr = [10,20,30];
+
+let result = arr.findIndex((value) => {
+  return value === 20;
+});
+
+console.log(result);
+```
+
+### Output
+
+```js id="vk76vc"
+1
+```
+
+---
+
+# 7. `some()`
+
+### Meaning
+
+Check karta hai koi ek item true hai ya nahi.
+
+```js id="cp7ll6"
+let arr = [1,2,3];
+
+let result = arr.some((value) => {
+  return value > 2;
+});
+
+console.log(result);
+```
+
+### Output
+
+```js id="x0g9ku"
+true
+```
+
+---
+
+# 8. `every()`
+
+### Meaning
+
+Check karta hai sab items true hain ya nahi.
+
+```js id="4u5dl7"
+let arr = [2,4,6];
+
+let result = arr.every((value) => {
+  return value > 1;
+});
+
+console.log(result);
+```
+
+### Output
+
+```js id="2s5u8v"
+true
+```
+
+---
+
+# 9. `sort()`
+
+### Meaning
+
+Array sort karta hai.
+
+```js id="9f3r2r"
+let arr = [3,1,2];
+
+arr.sort((a,b) => a-b);
+
+console.log(arr);
+```
+
+### Output
+
+```js id="yvkqha"
+[1,2,3]
+```
+
+### Meaning Inside
+
+* `a-b` → ascending
+* `b-a` → descending
+
+---
+
+# 10. `setTimeout()`
+
+### Meaning
+
+Delay ke baad function chalata hai.
+
+```js id="vvn59h"
+setTimeout(() => {
+  console.log("Hello");
+}, 2000);
+```
+
+### Meaning Inside
+
+* First argument → callback function
+* Second argument → delay in milliseconds
+
+---
+
+# 11. `setInterval()`
+
+### Meaning
+
+Bar bar function chalata hai.
+
+```js id="ndv9xj"
+setInterval(() => {
+  console.log("Running");
+}, 1000);
+```
+
+---
+
+# 12. `addEventListener()`
+
+### Meaning
+
+Event hone par function run karta hai.
+
+```js id="4xbjko"
+button.addEventListener("click", () => {
+  console.log("Clicked");
+});
+```
+
+### Meaning Inside
+
+* `"click"` → event name
+* Arrow function → callback
+
+---
+
+# 13. `slice()`
+
+### Meaning
+
+Copy part return karta hai.
+
+```js id="1d6i4m"
+let arr = [1,2,3,4];
+
+console.log(arr.slice(1,3));
+```
+
+### Output
+
+```js id="9m4m6l"
+[2,3]
+```
+
+---
+
+# 14. `splice()`
+
+### Meaning
+
+Delete/add karta hai original array me.
+
+```js id="t2bxqb"
+let arr = [1,2,3];
+
+arr.splice(1,1,"A");
+
+console.log(arr);
+```
+
+### Output
+
+```js id="8n7zhx"
+[1,"A",3]
+```
+
+### Meaning Inside
+
+```js id="14ll4h"
+splice(start, deleteCount, newItem)
+```
+
+---
+
+# 15. `join()`
+
+### Meaning
+
+Array ko string banata hai.
+
+```js id="w9ixiw"
+let arr = ["a","b","c"];
+
+console.log(arr.join("-"));
+```
+
+### Output
+
+```js id="m2n5cv"
+"a-b-c"
+```
+
+---
+
+# 16. `split()`
+
+### Meaning
+
+String ko array banata hai.
+
+```js id="jlwm6m"
+let str = "a-b-c";
+
+console.log(str.split("-"));
+```
+
+### Output
+
+```js id="11u76d"
+["a","b","c"]
+```
+
+---
+
+# 17. `replace()`
+
+### Meaning
+
+Text replace karta hai.
+
+```js id="s0mj0j"
+let str = "Hello";
+
+console.log(str.replace("Hello","Hi"));
+```
+
+### Output
+
+```js id="8khj7y"
+"Hi"
+```
+
+---
+
+# 18. `includes()`
+
+### Meaning
+
+Check karta hai value hai ya nahi.
+
+```js id="j7n9kx"
+let arr = [1,2,3];
+
+console.log(arr.includes(2));
+```
+
+### Output
+
+```js id="85z02d"
+true
+```
+
+---
+
+# 19. `indexOf()`
+
+### Meaning
+
+Position return karta hai.
+
+```js id="l14rxf"
+let arr = [10,20,30];
+
+console.log(arr.indexOf(20));
+```
+
+### Output
+
+```js id="kwf3u8"
+1
+```
+
+---
+
+# 20. `substring()`
+
+### Meaning
+
+String ka part nikalta hai.
+
+```js id="jczs4j"
+let str = "Hello";
+
+console.log(str.substring(0,2));
+```
+
+### Output
+
+```js id="uj7v2u"
+"He"
+```
+
+---
+
+# 21. `Promise`
+
+### Meaning
+
+Future value handle karta hai.
+
+```js id="6s8mdo"
+let promise = new Promise((resolve, reject) => {
+
+  resolve("Success");
+
+});
+
+promise.then((data) => {
+  console.log(data);
+});
+```
+
+### Output
+
+```js id="y22bkk"
+"Success"
+```
+
+---
+
+# 22. `fetch()`
+
+### Meaning
+
+API data laata hai.
+
+```js id="50o9w6"
+fetch("https://api.com")
+  .then(res => res.json())
+  .then(data => console.log(data));
+```
+
+---
+
+# 23. `JSON.stringify()`
+
+### Meaning
+
+Object → JSON string.
+
+```js id="bxl6zf"
+let obj = {name:"Ali"};
+
+console.log(JSON.stringify(obj));
+```
+
+### Output
+
+```js id="08qk1w"
+'{"name":"Ali"}'
+```
+
+---
+
+# 24. `JSON.parse()`
+
+### Meaning
+
+JSON string → object.
+
+```js id="kdbqg3"
+let str = '{"name":"Ali"}';
+
+console.log(JSON.parse(str));
+```
+
+### Output
+
+```js id="8x8zqf"
+{name:"Ali"}
+```
+
+
+
+
+
+
+
+
+
+
+# JavaScript Function + Reference (Simple)
+
+---
+
+# 1. Normal Function
+
+```js id="jixk2w"
+function greet() {
+  console.log("Hello");
+}
+
+greet();
+```
+
+### Meaning
+
+* `greet` → function name
+* `greet()` → function call
+
+---
+
+# 2. Function Reference
+
+Function ko bina `()` likhne se uska reference milta hai.
+
+```js id="y7j45f"
+function greet() {
+  console.log("Hello");
+}
+
+console.log(greet);
+```
+
+### Output
+
+```js id="3gl5o5"
+[Function: greet]
+```
+
+### Meaning
+
+* `greet` → reference
+* `greet()` → execute/run
+
+---
+
+# 3. Store Function Reference
+
+```js id="jlwm2u"
+function greet() {
+  console.log("Hello");
+}
+
+let ref = greet;
+
+ref();
+```
+
+### Output
+
+```js id="t9uwmn"
+Hello
+```
+
+### Meaning
+
+* `ref` ab same function ko point kar raha hai
+
+---
+
+# 4. Callback Function Reference
+
+```js id="12cqji"
+function greet(name) {
+  console.log("Hello " + name);
+}
+
+function processUser(callback) {
+  callback("Ali");
+}
+
+processUser(greet);
+```
+
+### Meaning
+
+```js id="gjvv5w"
+processUser(greet)
+```
+
+Yaha:
+
+* `greet` → reference pass hua
+* `greet()` nahi likha kyunki immediately run nahi karna
+
+---
+
+# 5. Wrong vs Correct
+
+❌ Wrong
+
+```js id="zt6czn"
+processUser(greet());
+```
+
+### Kyu wrong?
+
+* Function turant run ho jayega
+
+---
+
+✅ Correct
+
+```js id="x5xw5l"
+processUser(greet);
+```
+
+* Sirf reference pass hoga
+
+---
+
+# 6. Arrow Function Reference
+
+```js id="4i7e4k"
+const add = (a,b) => a+b;
+
+console.log(add);
+```
+
+### Function call
+
+```js id="kx94pd"
+add(2,3);
+```
+
+---
+
+# 7. Anonymous Function Reference
+
+```js id="25gf9t"
+setTimeout(function () {
+  console.log("Hello");
+}, 1000);
+```
+
+### Meaning
+
+Anonymous function callback/reference ke form me pass hua.
+
+---
+
+# 8. Event Listener Reference
+
+```js id="0r6fpi"
+function clickHandler() {
+  console.log("Clicked");
+}
+
+button.addEventListener("click", clickHandler);
+```
+
+### Meaning
+
+* `clickHandler` reference pass hua
+* Click hone par browser function run karega
+
+---
+
+# 9. Returning Function Reference
+
+```js id="4o4jlwm"
+function outer() {
+
+  return function () {
+    console.log("Inner");
+  };
+
+}
+
+let fn = outer();
+
+fn();
+```
+
+### Meaning
+
+* Function return hua
+* `fn` me reference store hua
+
+---
+
+# 10. Reference vs Execution
+
+| Code                       | Meaning           |
+| -------------------------- | ----------------- |
+| `greet`                    | Reference         |
+| `greet()`                  | Execute           |
+| `setTimeout(greet,1000)`   | Pass reference    |
+| `setTimeout(greet(),1000)` | Immediate execute |
+
+---
+
+# 11. Access Function from Object
+
+```js id="1yax56"
+let user = {
+  name: "Ali",
+
+  greet: function () {
+    console.log(this.name);
+  }
+};
+
+user.greet();
+```
+
+---
+
+# 12. Function Expression
+
+```js id="qjlwmu"
+const test = function () {
+  console.log("Hello");
+};
+
+test();
+```
+
+### Meaning
+
+Function variable me store hua.
+
+---
+
+# 13. Higher Order Function Reference
+
+```js id="p2i3t0"
+function test(callback) {
+  callback();
+}
+
+function sayHi() {
+  console.log("Hi");
+}
+
+test(sayHi);
+```
+
+### Meaning
+
+* `sayHi` ka reference callback me gaya
+
+---
+
+# 14. `bind()` Function Reference
+
+```js id="smtbhv"
+let user = {
+  name: "Ali"
+};
+
+function greet() {
+  console.log(this.name);
+}
+
+let fn = greet.bind(user);
+
+fn();
+```
+
+### Meaning
+
+* `bind()` new function reference return karta hai
+
+---
+
+# Quick Memory Trick
+
+| Syntax         | Meaning          |
+| -------------- | ---------------- |
+| `fn`           | Reference        |
+| `fn()`         | Run/execute      |
+| `return fn`    | Return reference |
+| `callback(fn)` | Pass reference   |
+| `let x = fn`   | Store reference  |
+
+
+
+
+
+
+
+
+
